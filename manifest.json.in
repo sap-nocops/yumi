@@ -1,0 +1,15 @@
+{
+    "name": "yumi.sap",
+    "description": "Voice assistant",
+    "architecture": "@CLICK_ARCH@",
+    "title": "Yumi",
+    "hooks": {
+        "yumi": {
+            "apparmor": "yumi.apparmor",
+            "desktop":  "yumi.desktop"
+        }
+    },
+    "version": "1.0.0",
+    "maintainer": "Lorenzo Torracchi <lorenzotorracchi@mail.com>",
+    "framework" : "@CLICK_FRAMEWORK@"
+}

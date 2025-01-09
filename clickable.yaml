@@ -1,0 +1,17 @@
+clickable_minimum_required: 8.0.0
+builder: cmake
+kill: yumi
+
+libraries:
+  whisper.cpp:
+    builder: cmake
+    build_args:
+      - -DWHISPER_SDL2=ON
+      - -DCMAKE_BUILD_TYPE=Debug
+      - -DCMAKE_CXX_COMPILER=clang++
+      - -DCMAKE_C_COMPILER=clang
+
+    dependencies_target:
+      - clang
+      - ccache
+      - libsdl2-dev
