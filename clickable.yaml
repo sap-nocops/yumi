@@ -2,12 +2,17 @@ clickable_minimum_required: 8.0.0
 builder: cmake
 kill: yumi
 
+install_lib:
+  - "build/$ARCH_TRIPLET/whisper.cpp/install/lib/libwhisper.so*"
+  - "build/$ARCH_TRIPLET/whisper.cpp/install/lib/libggml.so"
+  - "build/$ARCH_TRIPLET/whisper.cpp/install/lib/libggml-cpu.so"
+  - "build/$ARCH_TRIPLET/whisper.cpp/install/lib/libggml-base.so"
+
 libraries:
   whisper.cpp:
     builder: cmake
     build_args:
       - -DWHISPER_SDL2=ON
-      - -DCMAKE_BUILD_TYPE=Debug
       - -DCMAKE_CXX_COMPILER=clang++
       - -DCMAKE_C_COMPILER=clang
 

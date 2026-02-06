@@ -21,6 +21,7 @@ import QtQuick.Layouts 1.3
 import Qt.labs.settings 1.0
 
 import Assistant 1.0
+import AudioRecorder 1.0
 
 MainView {
     id: root
@@ -30,6 +31,14 @@ MainView {
 
     width: units.gu(45)
     height: units.gu(75)
+
+    AudioRecorder {
+        id: recorder
+
+        onError: {
+            console.log(errorMessage)
+        }
+    }
 
     Page {
         id: page
@@ -61,14 +70,12 @@ MainView {
                     onClicked: {
                         if (!page.recording) {
                             console.log('start recording...');
-                            Assistant.start();
+                            recorder.record();
+                            //Assistant.start();
                         } else {
-                            Assistant.stop();
+                            recorder.stop();
+                            //Assistant.stop();
                             console.log('stop recording');
-                            console.log('..............');
-                            const text = Assistant.transcribe();
-                            console.log(text);
-                            console.log('..............');
                         }
                         page.recording = !page.recording;
                     }

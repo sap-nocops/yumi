@@ -19,26 +19,35 @@
 
 #include <QObject>
 #include <QAudioInput>
+#include <QScopedPointer>
+#include <QAudioFormat>
 #include <QByteArray>
-#include <QPointer>
 
 #include "whisper.h"
 
-class Assistant: public QObject {
+class Assistant: public QIODevice {
     Q_OBJECT
 
 public:
     Assistant();
     ~Assistant();
 
-    Q_INVOKABLE QString transcribe();
+    qint64 readData(char *data, qint64 maxlen) override;
+    qint64 writeData(const char *data, qint64 len) override;
     Q_INVOKABLE void start();
     Q_INVOKABLE void stop();
+private:
+    void processAudioBuffer();
+    qint16 getValueInt16(const uchar *ptr);
+    double getPeakValue();
 
 private:
-    QPointer<QAudioInput> m_audioInput;
-    QByteArray m_audioData;
+    QScopedPointer<QAudioInput> m_audioInput;
+    QAudioFormat m_format;
     struct whisper_context* ctx;
+    whisper_full_params wparams;
+    QByteArray m_audioBuffer;
+    const qint64 m_requiredBufferSize = 96000; // Example: 2 second of 16-bit mono audio at 48 kH
 };
 
 #endif

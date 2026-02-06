@@ -1,1 +1,2 @@
 add_subdirectory(Assistant)
+add_subdirectory(AudioRecorder)

@@ -14,8 +14,7 @@ set_target_properties(${PLUGIN} PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${PLUGIN})
 qt5_use_modules(${PLUGIN} Qml Quick DBus Multimedia)
 
 find_package(whisper REQUIRED)
-#include_directories(${whisper_INCLUDE_DIRS})
-target_link_libraries(${PLUGIN} whisper ${whisper_INCLUDE_DIRS})
+target_link_libraries(${PLUGIN} whisper)
 
 execute_process(
     COMMAND dpkg-architecture -qDEB_HOST_MULTIARCH
